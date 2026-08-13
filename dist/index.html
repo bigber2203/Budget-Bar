@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget & Bars — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0a09;
+    --bg-soft: #14110e;
+    --panel: #1a1512;
+    --panel-line: #2c2419;
+    --gold: #cda054;
+    --gold-bright: #e8c179;
+    --oxblood: #7c2430;
+    --cream: #efe6d6;
+    --muted: #9c8f7a;
+    --muted-2: #6f6455;
+    --shadow: rgba(0,0,0,0.55);
+    --radius: 2px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold); color:#1a1512; }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ================= NOISE / GRAIN ================= */
+  .grain{
+    position:fixed; inset:0; z-index:2; pointer-events:none;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ================= NAV ================= */
+  header.topnav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px) saturate(140%);
+    background:rgba(11,10,9,0.82);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .topnav-inner{
+    max-width:1280px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:800; font-size:19px;
+    letter-spacing:0.02em; display:flex; align-items:center; gap:10px;
+  }
+  .logo .amp{ color:var(--gold); font-style:italic; font-weight:400; }
+  .logo-mark{
+    width:26px; height:26px; border:1px solid var(--gold); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .logo-mark::before{
+    content:''; width:3px; height:12px; background:var(--gold); border-radius:2px;
+  }
+
+  .pillnav{
+    display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
+    -ms-overflow-style:none; flex:1; padding:2px 0;
+  }
+  .pillnav::-webkit-scrollbar{ display:none; }
+  .pillnav button{
+    flex:none; font-family:'Space Mono', monospace; font-size:10.5px;
+    letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);
+    background:transparent; border:1px solid var(--panel-line);
+    padding:8px 13px; border-radius:20px; cursor:pointer;
+    transition:all .25s ease; white-space:nowrap;
+  }
+  .pillnav button:hover{ color:var(--cream); border-color:var(--gold); }
+  .pillnav button.active{ color:#161210; background:var(--gold); border-color:var(--gold); }
+  .pillnav .sep{ flex:none; width:1px; background:var(--panel-line); margin:6px 4px; }
+
+  .navtabs{ display:flex; gap:6px; flex:none; }
+  .navtabs button{
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; background:transparent; color:var(--muted);
+    border:1px solid var(--panel-line); padding:9px 16px; border-radius:20px;
+    cursor:pointer; transition:.25s ease;
+  }
+  .navtabs button.active{ background:var(--oxblood); color:var(--cream); border-color:var(--oxblood); }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative; min-height:92vh; display:flex; align-items:center;
+    justify-content:center; overflow:hidden; perspective:1400px;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 20%, rgba(124,36,48,0.18), transparent 60%),
+      radial-gradient(ellipse 90% 70% at 50% 100%, rgba(205,160,84,0.08), transparent 60%),
+      var(--bg);
+  }
+  .hero-scene{
+    position:absolute; inset:0; transform-style:preserve-3d;
+    transition:transform .2s ease-out;
+  }
+  .glass{
+    position:absolute; transform-style:preserve-3d;
+    filter:drop-shadow(0 25px 40px rgba(0,0,0,0.6));
+  }
+  .g1{ top:14%; left:10%; width:130px; transform:translateZ(60px) rotate(-8deg); animation:float 7s ease-in-out infinite; }
+  .g2{ top:55%; left:6%; width:90px; transform:translateZ(120px) rotate(10deg); animation:float 9s ease-in-out infinite 1s; }
+  .g3{ top:10%; right:8%; width:110px; transform:translateZ(90px) rotate(6deg); animation:float 8s ease-in-out infinite .5s; }
+  .g4{ top:58%; right:12%; width:150px; transform:translateZ(40px) rotate(-5deg); animation:float 10s ease-in-out infinite 1.5s; }
+  @keyframes float{
+    0%,100%{ margin-top:0px; }
+    50%{ margin-top:-18px; }
+  }
+
+  .particles{ position:absolute; inset:0; transform-style:preserve-3d; pointer-events:none; }
+  .particle{
+    position:absolute; border-radius:50%; background:var(--gold);
+    opacity:.5; filter:blur(1px);
+    animation:drift linear infinite;
+  }
+  @keyframes drift{
+    0%{ transform:translateY(0) translateZ(0); opacity:0; }
+    10%{ opacity:.6; }
+    90%{ opacity:.4; }
+    100%{ transform:translateY(-620px) translateZ(80px); opacity:0; }
+  }
+
+  .hero-content{ position:relative; z-index:5; text-align:center; padding:0 24px; transform:translateZ(160px); transform-style:preserve-3d; }
+  .hero-content .eyebrow{ display:block; margin-bottom:22px; }
+  .hero-content h1{
+    font-size:clamp(52px, 10vw, 128px); line-height:0.92; margin:0;
+    color:var(--cream);
+  }
+  .hero-content h1 em{ color:var(--gold-bright); font-style:italic; font-weight:400; }
+  .hero-sub{
+    max-width:520px; margin:26px auto 0; color:var(--muted); font-size:16px;
+    line-height:1.7;
+  }
+  .hero-cta{
+    margin-top:40px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:.12em;
+    text-transform:uppercase; padding:15px 30px; border-radius:2px; cursor:pointer;
+    transition:.3s ease; border:1px solid var(--gold); background:transparent; color:var(--gold-bright);
+  }
+  .btn:hover{ background:var(--gold); color:#171310; transform:translateY(-2px); }
+  .btn.solid{ background:var(--gold); color:#171310; }
+  .btn.solid:hover{ background:var(--gold-bright); }
+
+  .hero-scroll{
+    position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px; z-index:5;
+  }
+  .hero-scroll .line{ width:1px; height:38px; background:linear-gradient(var(--gold), transparent); animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:.3 } 50%{ opacity:1 } }
+
+  /* ================= POUR DIVIDER (signature) ================= */
+  .pour{
+    position:relative; height:120px; max-width:1280px; margin:0 auto;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pour-line{
+    height:2px; width:0%; background:linear-gradient(90deg, transparent, var(--gold), var(--oxblood), var(--gold), transparent);
+    transition:width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .pour-line.filled{ width:70%; }
+  .pour-label{
+    position:absolute; background:var(--bg); padding:0 18px;
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.3em;
+    color:var(--muted-2); text-transform:uppercase;
+  }
+
+  /* ================= SECTION HEADERS ================= */
+  section.category{ scroll-margin-top:90px; max-width:1280px; margin:0 auto; padding:70px 28px; }
+  .cat-head{ display:flex; align-items:baseline; justify-content:space-between; gap:20px; margin-bottom:34px; flex-wrap:wrap; }
+  .cat-head h2{ font-size:clamp(30px,4vw,46px); margin:0; color:var(--cream); }
+  .cat-head .count{ font-family:'Space Mono',monospace; color:var(--muted-2); font-size:12px; letter-spacing:.1em; }
+  .group-tag{ font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.25em; text-transform:uppercase; color:var(--oxblood); background:rgba(124,36,48,0.12); border:1px solid rgba(124,36,48,0.4); padding:5px 12px; border-radius:20px; }
+
+  /* ================= DRINK TABLE ================= */
+  .drink-table{ border-top:1px solid var(--panel-line); }
+  .drink-cols{
+    display:grid; padding:10px 4px; gap:12px;
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.15em;
+    color:var(--muted-2); text-transform:uppercase;
+  }
+  .drink-row{
+    display:grid; align-items:center; gap:12px; padding:16px 4px;
+    border-bottom:1px solid var(--panel-line);
+    transition:.25s ease; position:relative;
+  }
+  .drink-row:hover{ background:linear-gradient(90deg, rgba(205,160,84,0.06), transparent); padding-left:14px; }
+  .drink-row:hover .item-name{ color:var(--gold-bright); }
+  .drink-row::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--gold);
+    transform:scaleY(0); transition:transform .25s ease; transform-origin:center;
+  }
+  .drink-row:hover::before{ transform:scaleY(1); }
+  .item-name{ font-family:'Fraunces',serif; font-weight:600; font-size:16.5px; transition:.25s ease; }
+  .price{ font-family:'Space Mono',monospace; font-size:13.5px; color:var(--muted); text-align:right; }
+  .price.dash{ color:var(--muted-2); opacity:.5; }
+  .drink-row:hover .price{ color:var(--gold); }
+
+  /* ================= FOOD CARDS ================= */
+  .food-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:2px; background:var(--panel-line); border:1px solid var(--panel-line); }
+  .food-card{
+    background:var(--bg); padding:26px 24px; position:relative; overflow:hidden;
+    transition:.35s ease; cursor:default;
+  }
+  .food-card::after{
+    content:''; position:absolute; inset:0; background:radial-gradient(circle at 30% 20%, rgba(205,160,84,0.10), transparent 60%);
+    opacity:0; transition:.35s ease;
+  }
+  .food-card:hover{ background:var(--bg-soft); transform:translateY(-4px); box-shadow:0 18px 34px var(--shadow); z-index:2; }
+  .food-card:hover::after{ opacity:1; }
+  .food-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; position:relative; z-index:1; }
+  .food-num{ font-family:'Space Mono',monospace; font-size:11px; color:var(--muted-2); }
+  .food-card h3{ font-size:19px; margin:6px 0 8px; color:var(--cream); line-height:1.25; position:relative; z-index:1; }
+  .food-desc{ font-size:13.5px; color:var(--muted); line-height:1.6; margin:0; position:relative; z-index:1; }
+  .food-price{ font-family:'Space Mono',monospace; font-size:14px; color:var(--gold); white-space:nowrap; }
+
+  /* ================= FOOTER ================= */
+  footer{
+    border-top:1px solid var(--panel-line); padding:70px 28px 40px; margin-top:60px;
+    background:linear-gradient(180deg, transparent, rgba(124,36,48,0.06));
+  }
+  .footer-inner{ max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; }
+  .footer-brand h2{ font-size:34px; margin:0 0 12px; }
+  .footer-col{ font-size:13.5px; color:var(--muted); line-height:2; }
+  .footer-col a:hover{ color:var(--gold); }
+  .footer-note{
+    max-width:1280px; margin:50px auto 0; padding-top:26px; border-top:1px solid var(--panel-line);
+    font-family:'Space Mono',monospace; font-size:11px; color:var(--muted-2); text-align:center; line-height:2;
+  }
+
+  @media(max-width:720px){
+    .topnav-inner{ padding:14px 16px; flex-wrap:wrap; }
+    .navtabs{ order:1; width:100%; justify-content:center; }
+    .pillnav{ order:2; width:100%; }
+    .hero-content h1{ font-size:15vw; }
+    section.category{ padding:50px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="logo"><span class="logo-mark"></span>BUDGET<span class="amp">&</span>BARS</div>
+    <div class="navtabs">
+      <button class="active" data-tab="drinks">Drinks</button>
+      <button data-tab="food">Food</button>
+    </div>
+    <nav class="pillnav" id="pillnav"></nav>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-scene" id="heroScene">
+    <svg class="glass g1" viewBox="0 0 100 140" fill="none"><path d="M15 8H85L74 130H26L15 8Z" stroke="#cda054" stroke-width="1.5" fill="rgba(205,160,84,0.06)"/><path d="M20 40H80" stroke="#cda054" stroke-width="1" opacity="0.5"/><rect x="24" y="45" width="52" height="70" fill="#7c2430" opacity="0.25"/></svg>
+    <svg class="glass g2" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="#cda054" stroke-width="1.5" fill="rgba(205,160,84,0.05)"/><circle cx="50" cy="55" r="26" fill="#cda054" opacity="0.15"/></svg>
+    <svg class="glass g3" viewBox="0 0 90 130" fill="none"><path d="M45 6C20 6 12 34 12 50C12 78 32 90 32 108V124H58V108C58 90 78 78 78 50C78 34 70 6 45 6Z" stroke="#cda054" stroke-width="1.5" fill="rgba(205,160,84,0.05)"/><path d="M18 55C18 78 34 88 34 106H56C56 88 72 78 72 55" fill="#cda054" opacity="0.12"/></svg>
+    <svg class="glass g4" viewBox="0 0 120 150" fill="none"><rect x="20" y="10" width="80" height="118" rx="4" stroke="#cda054" stroke-width="1.5" fill="rgba(124,36,48,0.06)"/><rect x="28" y="60" width="64" height="60" fill="#7c2430" opacity="0.3"/><line x1="20" y1="30" x2="100" y2="30" stroke="#cda054" opacity="0.4"/></svg>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <div class="hero-content">
+    <span class="eyebrow">A Restrobar · Guwahati</span>
+    <h1>Budget<em>&</em>Bars</h1>
+    <p class="hero-sub">Honest pours, generous plates, no pretence. Everything on the menu — from canned beer to single malt, chakhna to Bengali kosha — laid out in one place.</p>
+    <div class="hero-cta">
+      <button class="btn solid" onclick="jumpToGroup('drinks')">View Drinks</button>
+      <button class="btn" onclick="jumpToGroup('food')">View Food</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><div class="line"></div><span class="eyebrow" style="font-size:9px;">Scroll</span></div>
+</section>
+
+<div class="pour"><div class="pour-line" id="pourLine"></div><span class="pour-label">The Full Pour</span></div>
+
+<main id="drinksRoot"></main>
+<div class="pour"><div class="pour-line" id="pourLine2"></div><span class="pour-label">From The Kitchen</span></div>
+<main id="foodRoot"></main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h2>Budget<em style="color:var(--gold-bright);font-style:italic;">&</em>Bars</h2>
+      <p class="footer-col" style="max-width:280px;">House 555, 2nd Floor, Mother Teresa Road,<br>near Zoo Tiniali, Guwahati</p>
+    </div>
+    <div class="footer-col">
+      <div class="eyebrow" style="margin-bottom:10px;">Find Us</div>
+      <a href="https://budget-bars.com" target="_blank" rel="noopener">budget-bars.com</a><br>
+      <a href="https://instagram.com/budgetbars_ghy" target="_blank" rel="noopener">@budgetbars_ghy</a>
+    </div>
+    <div class="footer-col">
+      <div class="eyebrow" style="margin-bottom:10px;">Please Note</div>
+      10% service charge applies.<br>
+      Govt. taxes as applicable.<br>
+      No alcohol served to guests under 21.
+    </div>
+  </div>
+  <div class="footer-note">MENU · SUBJECT TO CHANGE WITHOUT NOTICE · BUDGET & BARS RESTROBAR</div>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const drinksData = [
+  { id:'canned-beer', group:'Beer', title:'Canned Beer', cols:['Can (500ml)','5 Can Bucket'],
+    items:[
+      ['Kingfisher Premium',[125,615]],['Simba Strong',[135,655]],['Simba Lager',[135,655]],
+      ['Bira 91 Strong',[135,655]],['Bira White',[195,955]],['Budweiser Premium',[195,955]],
+      ['Kingfisher Ultra Max',[195,955]],['Budweiser Magnum',[225,1075]],
+    ]},
+  { id:'bottled-beer', group:'Beer', title:'Bottled Premium Beer', cols:['Pint (330ml)','4 Bucket Pint'],
+    items:[ ['Hoegaarden',[225,855]], ['Corona',[225,855]] ]},
+  { id:'whiskey', group:'Whisky', title:'Scotch & Blended Whisky', cols:['180ml','375ml','750ml'],
+    items:[
+      ["Johnnie Walker Blonde",[null,null,4155]],["Black Dog Gold Reserve",[965,1865,3624]],
+      ["Ballantine's",[975,1495,3325]],["Dewar's White Label",[765,1475,2875]],
+      ["J&B Rare",[null,null,3175]],["Jameson",[1280,null,3775]],["Monkey Shoulder",[null,null,6395]],
+    ]},
+  { id:'single-malt', group:'Whisky', title:'Single Malt Whisky', cols:['30ml','750ml'],
+    items:[
+      ['Glenlivet 12 Yrs',[495,8915]],['Glenfiddich 12 Yrs',[495,8985]],['Bowmore 12 Yrs',[495,8985]],
+      ['Laphroaig 10 Yrs',[495,8985]],['Indri',[495,8985]],
+    ]},
+  { id:'bourbon', group:'Whisky', title:'Bourbon Whiskey', cols:['30ml','360ml','750ml'],
+    items:[
+      ['Jim Beam',[355,1860,3335]],["Jack Daniel's No.7",[395,2790,4855]],
+      ["Jack Daniel's Tennessee Honey",[455,2945,5525]],["Jack Daniel's Tennessee Apple",[455,2945,5525]],
+    ]},
+  { id:'indian-whisky', group:'Whisky', title:'Indian Whisky', cols:['180ml','375ml','750ml'],
+    items:[
+      ["Blender's Pride",[375,745,1435]],["Blender's Pride Reserve",[415,855,1665]],
+      ['American Pride',[375,745,1435]],['Rockford',[375,745,1435]],['Rockford Reserve',[415,765,1665]],
+      ['Signature',[395,755,1485]],['VAT 69',[695,1335,2567]],['William Lawsons',[655,1275,2475]],
+      ['Black & White',[725,1395,2715]],["Teacher's Highland Cream",[735,1475,2715]],
+      ["Teacher's 50",[995,1865,3555]],['100 Pipers',[725,1395,2715]],["100 Piper's 12 Yrs",[965,1875,3625]],
+      ['Johnnie Walker Red Label',[765,1475,2795]],['Johnnie Walker Black Label',[null,null,6045]],
+      ['Johnnie Walker Double Black',[null,null,6795]],
+    ]},
+  { id:'vodka', group:'Vodka', title:'Vodka', cols:['180ml','360ml','750ml'],
+    items:[
+      ['Smirnoff Carta Blanca',[395,755,1545]],['Smirnoff Green Apple',[405,785,1645]],
+      ['Absolut',[1215,2185,3035]],['Absolut Raspberry',[1595,2485,3335]],['Grey Goose',[null,null,7255]],
+    ]},
+  { id:'rum', group:'Rum', title:'Rum', cols:['180ml','360ml','750ml'],
+    items:[
+      ['Old Monk Premium',[215,455,695]],['Old Monk Coffee',[365,695,1345]],
+      ['Bacardi Superior Rum',[365,695,1345]],['Bacardi Mango Chilli',[445,895,1595]],
+      ['Bacardi Limon',[395,795,1495]],
+    ]},
+  { id:'gin', group:'Gin', title:'Gin', cols:['30ml','180ml','360ml','750ml'],
+    items:[
+      ['Greater Than',[null,425,855,1665]],['Bombay Sapphire',[215,null,855,4765]],
+      ['Tanqueray',[195,null,null,3795]],['Roku Gin',[495,null,null,8495]],
+    ]},
+  { id:'wine', group:'Wine', title:'Wine', cols:['Bottle'],
+    items:[
+      ["Jacob's Creek Red/White",[2445]],['Sula Cabernet Shiraz',[1665]],
+      ['Zumzin Peach',[745]],['Sula Brut',[2295]],
+    ]},
+  { id:'tequila', group:'Tequila', title:'Tequila', cols:['Shots'],
+    items:[ ['Camino',[195]] ]},
+  { id:'liqueur', group:'Liqueur', title:'Liqueur', cols:['Shots','Bottle'],
+    items:[ ["Baileys",[195,3895]], ['Kahlua',[195,3895]], ['Jagermeister',[295,5415]] ]},
+  { id:'breezer', group:'Breezer', title:'Breezer', cols:['Bottle (275ml)'],
+    items:[ ['Bacardi Breezer',[165]] ]},
+  { id:'mixers', group:'Mixers', title:'Beverages & Mixers', cols:['Price'],
+    items:[
+      ['Packaged Water','₹10 / ₹20'],['Soda',[20]],['Coke 330ml',[40]],['Diet Coke 330ml',[40]],
+      ['Sprite 330ml',[40]],['7Up Lemon 330ml',[40]],['Red Bull 250ml',[125]],
+      ['Red Bull Sugar Free 250ml',[125]],['Tonic Water',[60]],['Ginger Ale',[60]],["Jimmy's Mixers",[120]],
+    ]},
+];
+
+const foodData = [
+  { id:'chakhna', title:'Chakhna', items:[
+    [1,'Roasted / Fried Papad','The Indian classic','₹99'],
+    [2,'Masala Papad','Crispy papad topped with spicy onions, tomatoes and tangy masala','₹149'],
+    [3,'Classic Fries','Classic fries with Indian masala twist','₹149'],
+    [4,'Peanut Masala','Crunchy peanuts tossed with onions, tomatoes and spices','₹149'],
+  ]},
+  { id:'starters-veg', title:'Starters · Veg', items:[
+    [5,'Crispy Corn','Batter-coated crispy corn tossed with salt, pepper and mild spices','₹149 / ₹249'],
+    [6,'Crispy Shrooms','Golden crispy mushrooms tossed in a spicy, tangy sauce','₹149 / ₹249'],
+    [7,'S N P Mushroom','Crispy batter-fried mushrooms tossed with salt, pepper and a spicy sauce','₹149 / ₹249'],
+    [8,'Masala Babycorn','Crispy babycorn tossed in a hot & spicy desi-chinese sauce','₹149 / ₹249'],
+    [9,'Paneer Bombs','Spiced cottage cheese cubes in a crunchy coat','₹169 / ₹249'],
+  ]},
+  { id:'starters-nonveg', title:'Starters · Non-Veg', items:[
+    [10,'Cutlet & Co.','Crispy, golden-fried patty made with spiced minced chicken and herbs','₹189'],
+    [11,'Chicken Popcorn','Bite-sized crispy chicken with a spicy coating and crunch','₹169 / ₹249'],
+    [12,'Murg Pakoda','Crispy, spiced chicken fritters','₹169 / ₹249'],
+    [13,'Pan Fry Murg','Tender chicken stir-fried in a blend of bold Chinese sauces','₹179 / ₹279'],
+    [14,'Masala Wings','Chicken wings tossed in spicy Indian masala with a zesty peri-peri kick','₹189 / ₹299'],
+    [15,'Chicken Lolipop','Deep-fried chicken drumettes with a spicy coating and crunch','₹189 / ₹299'],
+    [16,'Desi Dragon Chicken','Fiery fusion of crispy fried chicken in a spicy desi-style dragon sauce','₹189 / ₹299'],
+    [17,'Crispy Chicken Masala','Crispy fried chicken strips tossed in a spicy, tangy masala sauce','₹189 / ₹299'],
+    [18,'Drums of Heaven','Crispy chicken lollipops in a rich, spicy garlic-chilli sauce','₹199 / ₹299'],
+  ]},
+  { id:'seafood', title:'Seafood Starters', items:[
+    [19,'Masala Fish Fillet','Tender basa fish fillets coated in spiced batter, deep-fried till golden','₹189'],
+    [20,'Chilli Fish','Crispy basa fish tossed with bell peppers in a spicy indo-chinese sauce','₹189 / ₹299'],
+    [21,'Classic Fish Fingers','Golden, crispy basa fish strips fried to perfection','₹249'],
+    [22,'Garlic Prawns','Juicy prawns sautéed in a rich garlic butter sauce with a hint of spice','₹249 / ₹399'],
+    [23,'Crispy Prawn Bites','Prawns in spiced batter & crunchy breadcrumbs, deep-fried till golden','₹249 / ₹399'],
+  ]},
+  { id:'tandoor', title:'Tandoor Ki Thali', items:[
+    [24,'Patiala Paneer Tikka','Grilled paneer cubes marinated in spicy tandoori masala','₹179 / ₹269'],
+    [25,'Malai Paneer Tikka','Creamy, melt-in-mouth paneer in rich malai and mild spices','₹179 / ₹269'],
+    [26,'Tandoori Fish Tikka','Fish chunks marinated in masaledar goodness, tandoor-roasted','₹189 / ₹299'],
+    [27,'Malai Chicken Tikka','Creamy, tender chicken grilled with rich malai and subtle spices','₹189 / ₹299'],
+    [28,'Chicken Tikka OG','Boneless chicken chunks marinated and cooked to smoky perfection','₹189 / ₹299'],
+    [29,'Tangri Kebab','Chicken drumsticks marinated in aromatic spices, grilled to perfection','₹189 / ₹299'],
+    [30,'Pahadi Kebab','Tandoori chicken wings in a fresh, herby pahadi marinade','₹189 / ₹299'],
+    [31,'Hariyali Kebab','Chicken marinated in a green blend of mint, coriander and spices','₹189 / ₹299'],
+    [32,'Classic Tandoori Murg','Chicken tossed in spicy Indian masala with a zesty peri-peri kick','₹279 / ₹399'],
+  ]},
+  { id:'wok', title:"Wok N' Masala", items:[
+    [33,'Manchurian','Choice of veg / paneer / chicken','₹199 / ₹249 / ₹299'],
+    [34,'Chilli Paneer','Crispy paneer tossed in chilli-garlic sauce with peppers & spring onions','₹189 / ₹299'],
+    [35,'Classic Chilli Chicken','Crispy chicken tossed in a fiery wok of sauces, capsicum & onions','₹169 / ₹299'],
+    [36,'Zesty Lemon Chicken','Juicy chicken in a tangy lemon glaze','₹169 / ₹299'],
+    [37,'Honey Garlic Chicken','Crispy chicken coated in a sweet honey-garlic glaze','₹169 / ₹299'],
+    [38,'Butter Pepper Chicken','Tender chicken tossed in a black pepper sauce','₹169 / ₹299'],
+    [39,'Schezwan Chicken','Wok-tossed chicken in a bold schezwan sauce — little spicy, a lot tasty','₹169 / ₹299'],
+    [40,'Garlic Chicken','Fiery garlic sauce meets crispy chicken','₹169 / ₹299'],
+    [41,'Hong Kong Chicken','Crispy fried chicken in a bold, tangy-sweet Asian sauce with a hint of heat','₹169 / ₹299'],
+  ]},
+  { id:'veg-mains', title:'Main Course · Veg', items:[
+    [42,'Paneer Butter Masala','Soft paneer cubes in a buttery tomato-rich gravy','₹189 / ₹299'],
+    [43,'Kadai Wala Paneer','Wok-tossed paneer with peppers and onions in a desi-style masala','₹189 / ₹299'],
+    [44,'Paneer-E-Shahi','Velvety paneer in a sweet, nutty gravy made for kings (and you)','₹189 / ₹299'],
+    [45,'Palak Paneer','Soft paneer cubes cooked in a mildly spiced spinach gravy — seasonal','₹189 / ₹299'],
+    [46,'Matar Paneer','Homestyle favourite — paneer and peas in a mildly spicy gravy','₹189 / ₹299'],
+    [47,'Paneer Do Pyaaza Wala','Desi-style paneer with double the onions, made for naan dipping','₹189 / ₹299'],
+    [48,'Butter Wali Dal Tadka','Slow-cooked black lentils with a buttery, garlicky tadka on top','₹149'],
+    [49,'Egg Tadka Delight','Creamy black dal tempered in butter, topped with scrambled eggs','₹189'],
+    [50,'Chana Masaledar','Kabuli chana slow-cooked in a spicy & tangy masala','₹149 / ₹189 / ₹209'],
+  ]},
+  { id:'nonveg-mains', title:'Main Course · Non-Veg', items:[
+    [51,'Butter Murg Makhani','Creamy buttery chicken in a Kolkata-style gravy','₹189 / ₹299'],
+    [52,'Chicken Do Pyaaza','Rich, rustic chicken curry with double the onion','₹189 / ₹299'],
+    [53,'Kolkata Chicken Kosha','Slow-cooked chicken in a rich, spicy Bengali-style gravy','₹189 / ₹299'],
+    [54,'Hyderabadi Chicken','Spicy chicken curry with fried onions, yogurt and bold masalas','₹189 / ₹299'],
+    [55,'Mughlai Chicken','Mughal-style chicken in a rich, garlicky gravy','₹189 / ₹299'],
+    [56,'Chicken Tikka Masala','Smoky tikka pieces in a creamy, masaledar gravy','₹209 / ₹349'],
+    [57,'Reshmi Chicken Masala','Silky chicken reshmi tikka tossed in a rich buttery gravy','₹209 / ₹349'],
+    [58,'Chicken Bharta','Shredded chicken slow-cooked with bold spices and smoky flavour','₹209 / ₹349'],
+    [59,'Royal Lababdar Chicken','Tender chicken in a rich, creamy tomato gravy','₹209 / ₹349'],
+    [60,'Tandoori Butter Masala','Smoky tandoori chicken in a buttery, creamy gravy','₹289 / ₹499'],
+    [61,'Mutton Do Pyaza','Desi-style mutton curry slow-cooked with onions','₹249 / ₹399'],
+    [62,'Mutton Kosha','Deep, dark and delicious thick Bengali-style mutton curry','₹249 / ₹399'],
+  ]},
+  { id:'rice', title:'Roti, Rice & Biryani', items:[
+    [63,'Rumali Roti','','₹29'],
+    [64,'Lachha Paratha','','₹39'],
+    [65,'Steamed Rice / Jeera Rice','','₹99 / ₹119'],
+    [66,'Chicken Biryani','','₹199 / ₹349'],
+    [67,'Fried Rice','Choice of veg / egg / paneer / chicken','from ₹119'],
+    [68,'Schezwan Fried Rice','Choice of veg / non-veg','₹129 / ₹199'],
+    [69,'Hot Garlic Fried Rice','Choice of veg / non-veg','₹129 / ₹199'],
+    [70,'Hakka Noodles','Choice of veg / egg / paneer / non-veg','from ₹139'],
+    [71,'Schezwan Hakka Noodles','Choice of veg / non-veg','₹149 / ₹219'],
+    [72,'Hot Garlic Hakka Noodles','Choice of veg / non-veg','₹149 / ₹219'],
+  ]},
+];
+
+/* ============ RENDER DRINKS ============ */
+const drinksRoot = document.getElementById('drinksRoot');
+drinksData.forEach(sec=>{
+  const el = document.createElement('section');
+  el.className='category'; el.id=sec.id; el.dataset.group='drinks';
+  const gridTemplate = `1fr ${sec.cols.map(()=> '90px').join(' ')}`;
+  let rows = sec.items.map(([name, prices])=>{
+    let priceHtml;
+    if (typeof prices === 'string') {
+      priceHtml = `<span class="price" style="grid-column: span ${sec.cols.length};">${prices}</span>`;
+    } else {
+      priceHtml = prices.map(p => p==null
+        ? `<span class="price dash">—</span>`
+        : `<span class="price">₹${p.toLocaleString('en-IN')}</span>`).join('');
+    }
+    return `<div class="drink-row" style="grid-template-columns:${gridTemplate}">
+      <span class="item-name">${name}</span>${priceHtml}
+    </div>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="cat-head">
+      <h2>${sec.title}</h2>
+      <span class="group-tag">${sec.group}</span>
+    </div>
+    <div class="drink-table">
+      <div class="drink-cols" style="grid-template-columns:${gridTemplate}">
+        <span></span>${sec.cols.map(c=>`<span style="text-align:right;">${c}</span>`).join('')}
+      </div>
+      ${rows}
+    </div>`;
+  drinksRoot.appendChild(el);
+});
+
+/* ============ RENDER FOOD ============ */
+const foodRoot = document.getElementById('foodRoot');
+foodData.forEach(sec=>{
+  const el = document.createElement('section');
+  el.className='category'; el.id=sec.id; el.dataset.group='food';
+  const cards = sec.items.map(([num,name,desc,price])=>`
+    <div class="food-card">
+      <div class="food-top">
+        <span class="food-num">${String(num).padStart(2,'0')}</span>
+        <span class="food-price">${price}</span>
+      </div>
+      <h3>${name}</h3>
+      ${desc ? `<p class="food-desc">${desc}</p>` : ''}
+    </div>`).join('');
+  el.innerHTML = `
+    <div class="cat-head">
+      <h2>${sec.title}</h2>
+      <span class="count">${sec.items.length} items</span>
+    </div>
+    <div class="food-grid">${cards}</div>`;
+  foodRoot.appendChild(el);
+});
+
+/* ============ NAV PILLS ============ */
+const pillnav = document.getElementById('pillnav');
+function buildPills(tab){
+  pillnav.innerHTML='';
+  const data = tab==='drinks' ? drinksData : foodData;
+  data.forEach((sec,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=sec.title;
+    btn.dataset.target=sec.id;
+    if(i===0) btn.classList.add('active');
+    btn.onclick=()=>{
+      document.getElementById(sec.id).scrollIntoView({behavior:'smooth', block:'start'});
+    };
+    pillnav.appendChild(btn);
+  });
+}
+buildPills('drinks');
+
+const navtabButtons = document.querySelectorAll('.navtabs button');
+navtabButtons.forEach(b=>{
+  b.onclick=()=>{
+    navtabButtons.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const tab=b.dataset.tab;
+    buildPills(tab);
+    document.getElementById(tab==='drinks'?'drinksRoot':'foodRoot').scrollIntoView({behavior:'smooth'});
+  };
+});
+function jumpToGroup(tab){
+  navtabButtons.forEach(x=>x.classList.toggle('active', x.dataset.tab===tab));
+  buildPills(tab);
+  document.getElementById(tab==='drinks'?'drinksRoot':'foodRoot').scrollIntoView({behavior:'smooth'});
+}
+
+/* highlight active pill on scroll and sync tab pills */
+const allSections = [...document.querySelectorAll('section.category')];
+window.addEventListener('scroll', ()=>{
+  let current = allSections[0];
+  for(const s of allSections){
+    if(s.getBoundingClientRect().top < 140) current = s;
+  }
+  if (!current) return;
+  
+  // Sync the active navtab and rebuild pills if group changes
+  const group = current.dataset.group;
+  const activeTabBtn = document.querySelector(`.navtabs button[data-tab="${group}"]`);
+  if (activeTabBtn && !activeTabBtn.classList.contains('active')) {
+    document.querySelectorAll('.navtabs button').forEach(x=>x.classList.remove('active'));
+    activeTabBtn.classList.add('active');
+    buildPills(group);
+  }
+
+  // Toggle active pill button
+  document.querySelectorAll('.pillnav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.target===current.id);
+  });
+}, {passive:true});
+
+/* ============ HERO 3D PARALLAX ============ */
+const heroScene = document.getElementById('heroScene');
+const hero = document.getElementById('hero');
+hero.addEventListener('mousemove', (e)=>{
+  const r = hero.getBoundingClientRect();
+  const x = (e.clientX - r.left)/r.width - 0.5;
+  const y = (e.clientY - r.top)/r.height - 0.5;
+  heroScene.style.transform = `rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+});
+hero.addEventListener('mouseleave', ()=>{ heroScene.style.transform='rotateY(0) rotateX(0)'; });
+
+/* particles */
+const particleWrap = document.getElementById('particles');
+for(let i=0;i<26;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  const size = 2+Math.random()*3;
+  p.style.width=size+'px'; p.style.height=size+'px';
+  p.style.left = Math.random()*100+'%';
+  p.style.top = 50+Math.random()*50+'%';
+  p.style.animationDuration = (6+Math.random()*8)+'s';
+  p.style.animationDelay = (Math.random()*8)+'s';
+  particleWrap.appendChild(p);
+}
+
+/* pour divider reveal on scroll */
+const observers = [document.getElementById('pourLine'), document.getElementById('pourLine2')];
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('filled'); });
+},{threshold:0.5});
+observers.forEach(o=>io.observe(o));
+</script>
+</body>
+</html>
